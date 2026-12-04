@@ -20,7 +20,7 @@ print ('BASE: ', BASE_DIR)
 # See https://docs.djangoproject.com/en/1.11/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = ''
+SECRET_KEY = 'kdjfdolewljdlfdsuofyiyww[adKKIjkjfii&&eyyPPkajdjakdk...]'
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
@@ -263,6 +263,10 @@ ADMIN_USERS_PATCH_RESPONSIBLE = [
     35, # Jonathan
     36, # Cristina
 ]
+#
+# Url for LDAP server
+#
+
 SIZEFIELD_IS_BINARY = False
 SIZEFIELD_AMBIGUOUS_SUFFIX = False
 SIZEFIELD_ASSUME_BINARY = False
@@ -270,15 +274,10 @@ SIZEFIELD_ASSUME_BINARY = False
 PROJECT_DIR = BASE_DIR
 
 
+OIDC_RP_CLIENT_ID = "cedainfo-ceda-ac-uk"
+OIDC_RP_CLIENT_SECRET = "9PdmNXuaKyIxHhHyftegKA8IPaVD0MfR" 
 
-#
-# Settings for oidc login
-#
-
-OIDC_RP_CLIENT_ID = ""
-OIDC_RP_CLIENT_SECRET = "" 
-
-OIDC_RP_SIGN_ALGO = ""
+OIDC_RP_SIGN_ALGO = "RS256"
 OIDC_OP_LOGOUT_URL_METHOD = "oidc_auth.utils.generate_logout_url"
 LOGIN_URL_NAME = "oidc_authentication_init"
 LOGOUT_URL_NAME = "oidc_logout"
@@ -291,7 +290,7 @@ OIDC_OP_LOGOUT_ENDPOINT = f"{OIDC_BASE_URL}/logout"
 OIDC_OP_TOKEN_ENDPOINT = f"{OIDC_BASE_URL}/token"
 OIDC_OP_USER_ENDPOINT = f"{OIDC_BASE_URL}/userinfo"
 
-LOGIN_URL = "/oidc/authenticate"
+LOGIN_URL = "/oidc/authenticate" ##
 LOGIN_REDIRECT_URL = "/"
 LOGOUT_REDIRECT_URL = "/"
 
@@ -301,6 +300,6 @@ LOGIN_URL_NAME = "oidc_authentication_init"
 LOGOUT_URL_NAME = "oidc_logout"
 
 AUTHENTICATION_BACKENDS = [
-    "oidc_auth.backends.UsernameOIDCAuthenticationBackend",
+    "oidc_auth.backends.UsernameOIDCAuthenticationBackend", ##
     "django.contrib.auth.backends.ModelBackend",
 ]

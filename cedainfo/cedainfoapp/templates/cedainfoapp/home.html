@@ -9,31 +9,30 @@ CEDA Information Database
 
 {% block content %}
 
-<h2>CEDAinfoDB</h2>
- 
-The CEDAinfoDB contains various internal data related to the administration of datasets and services. The interface uses both
-customised database views and the Django admin interface. The admin interface can be accessed using the link below, or using
-the <a href="/admin">Home</a> link on the bar above.
-
+This django project contains details of the services hosted by CEDA and how they are deployed. 
 <p>
 <p>
 
 <a href="/admin">View using Django admin interface</a>
                
 
-
-<h4>Service information</h4>
+<h3>Service information</h3>
 <ul>
- <li><a href="/admin/cedainfoapp/newservice?status__exact=production">List of production services</a></li>
- <li><a href="/services/listbyvm">List of services by VM</a></li>
+ <li><a href="/admin/cedainfoapp/newservice?status__exact=production">Production services</a> | <a href="/admin/cedainfoapp/newservice">All services</a>
+
+</li>
+ <li><a href="/services/listbyvm">List of services by deployment host (VM/kubernetes etc)</a></li>
+ <li><a href="/admin/cedainfoapp/newservice/add">Add new service</a></li>
  <li><a href="/services/owner_managers/">Services owner/managers summary list</a> (see the services you are responsible for)</li>
+ <li><a href="/admin/cedainfoapp/newservice/add">Add new service</a></li>
+
+
  <li><a href="/admin/cedainfoapp/vm">List of VMs</a></li>
  <li><a href="/services/unusedvms">list VMs with no service associated</a></li>
- <li><a href="/admin/cedainfoapp/newservice/add">Add new service</a></li>
  <li><a href="//ceda-internal.helpscoutdocs.com/article/4652-service-manager-and-service-owner-definitions#gsc.tab=0">Service owner and manager definitions</a></li>
  <li><a href="https://cedadb.ceda.ac.uk/services/stats/">Statistics</a></li>
 </ul>
-<h4>Checks</h4>
+<h3>Checks</h3>
 <h4>
  <ul>
   <li><a href="/services/certcheck/?orderby=cert-expire-date">Check service SSL certificates</a></li>
