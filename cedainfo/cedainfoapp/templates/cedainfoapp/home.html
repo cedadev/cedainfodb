@@ -18,40 +18,38 @@ This django project contains details of the services hosted by CEDA and how they
 
 <h3>Service information</h3>
 <ul>
- <li><a href="/admin/cedainfoapp/newservice?status__exact=production">Production services</a> | <a href="/admin/cedainfoapp/newservice">All services</a>
 
-</li>
- <li><a href="/services/listbyvm">List of services by deployment host (VM/kubernetes etc)</a></li>
- <li><a href="/admin/cedainfoapp/newservice/add">Add new service</a></li>
- <li><a href="/services/owner_managers/">Services owner/managers summary list</a> (see the services you are responsible for)</li>
- <li><a href="/admin/cedainfoapp/newservice/add">Add new service</a></li>
+<li><b>Production services:</b> <a href="/admin/cedainfoapp/newservice?status__exact=production">All</a> <b>|</b>
+    <a href="/admin/cedainfoapp/newservice?status__exact=production&visibility__exact=public">Public facing</a> <b>|</b>
+    <a href="/admin/cedainfoapp/newservice?status__exact=production&visibility__exact=internal">Internal</a> <b>|</b>
+    <a href="/admin/cedainfoapp/newservice?deployment=k8s&status__exact=production">K8s deployments</a> <b>|</b>
+    <a href="/admin/cedainfoapp/newservice?deployment=vm&status__exact=production">VM deployments</a> <b>|</b>
+    <a href="/admin/cedainfoapp/newservice?deployment=pages&status__exact=production">GitHub Pages deployments</a>
 
 
- <li><a href="/admin/cedainfoapp/vm">List of VMs</a></li>
- <li><a href="/services/unusedvms">list VMs with no service associated</a></li>
- <li><a href="//ceda-internal.helpscoutdocs.com/article/4652-service-manager-and-service-owner-definitions#gsc.tab=0">Service owner and manager definitions</a></li>
- <li><a href="https://cedadb.ceda.ac.uk/services/stats/">Statistics</a></li>
+
+ <li><a href=""/admin/cedainfoapp/newservice">All service entries (including Decommissioned)</a></li>
+ <li><a href="/admin/cedainfoapp/newservice/add">Add a new service</a></li>
+
+
+ <li><a href="/services/owner_managers/">Services owner/managers summary list</a> (see the services you are responsible for) <b>|</b>  <a href="//ceda-internal.helpscoutdocs.com/article/4652-service-manager-and-service-owner-definitions#gsc.tab=0">Service owner and manager definitions</a></li>
+
+ <li><a href="https://cedadb.ceda.ac.uk/services/stats/">Deployment stats</a></li>
 </ul>
+
+<h3>Virtual machines</h3>
+
+<ul>
+ <li><a href="/admin/cedainfoapp/vm?status__exact=active">Active VMs</a></li>
+ <li><a href="/admin/cedainfoapp/vm">All VMs (including Decommissioned)</a></li>
+</ul>
+
 <h3>Checks</h3>
-<h4>
  <ul>
   <li><a href="/services/certcheck/?orderby=cert-expire-date">Check service SSL certificates</a></li>
   <li>UptimeRobot checks: <a href="/services/uptimerobot/">List of UptimeRobot monitors</a> |&nbsp; <a href="/services/uptimerobot-check/">List of production services with corresponding UptimeRobot check</a></li>
   <li><a href="/services/doc-check/">Helpscout docs check</a> (Checks references to Helpscout docs in service records)</li>
   <li><a href="/services/decomissioned-doc-check/">Decommissioned services docs check</a> checks for service records where the documentation is still held in the 'Services - current' helpscout collection. These should probably be moved to the 'Services -decommissioned collection, but make sure that the document is not referenced by another service record first</li>
  </ul>
-</h4>
-<h4>Procedures</h4>
-<ul>
- <li><a href="//ceda-internal.helpscoutdocs.com/article/4360-service-review-procedure">Service review procedure</a></li>
- <li><a href="//ceda-internal.helpscoutdocs.com/article/4141-acceptable-software-versions-for-ceda-services">Acceptable software versions</a></li>
- <li><a href="//ceda-internal.helpscoutdocs.com/article/4283-how-to-remove-a-vm">How to remove a VM</a></li>
- <li><a href="//ceda-internal.helpscoutdocs.com/article/4637-service-deployment-and-update-procedure">Service deployment and update procedure</a></li>
- <li><a href="https://github.com/cedadev/service-testing/projects/2">Service testing procedure</a> (testing by data scientists)</li>
- <li>Helpdesk procedures (Helpdesk need to trace who looks after services in response to queries. They also need to create notifications for downtime with an awareness of dependencies between services)</li>
- <li>Service manager/Owner review (The owner and manager should periodically&nbsp; look to check if there is any need to update service records or take action on a service)</li>
- <li>System Manager review (System managers should look at the services deployed on platforms they look after to consider things like performance or security)</li>
- <li><a href="https://docs.google.com/document/d/1DdAYmVYAiD64iU152BgTKZPaUFsC7vs8CvLeTofwVDU/edit#"></a></li>
-</ul>
 
 {% endblock %}

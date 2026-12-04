@@ -154,7 +154,7 @@ class ProductionDeploymentFilter(SimpleListFilter):
 
     def lookups(self, request, model_admin):
  
-        return [('pages', 'GitHub pages'), ('vm', 'VM')]
+        return [('pages', 'GitHub pages'), ('vm', 'VM'), ('k8s', 'Kubernetes')]
 
     def queryset(self, request, queryset):
 
@@ -163,6 +163,8 @@ class ProductionDeploymentFilter(SimpleListFilter):
  
         elif self.value() == 'pages':
             return queryset.filter(status='production').filter(host__name='00 GitHub Pages')
+        elif self.value() == 'k8s':
+            return queryset.filter(status='production').filter(host__name='00 kubernetes')
         else:
             return queryset
 
