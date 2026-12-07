@@ -3,7 +3,8 @@
 from django.db.models import Q
 from cedainfoapp.models import *
 from cedainfoapp.forms import *
-from django.shortcuts import redirect, render, get_object_or_404
+from django.
+from django.shortcuts import redirect, render, get_object_or_404, HttpResponseRedirect
 from django.urls import reverse
 from django.contrib.auth.decorators import login_required
 from django.views import View
