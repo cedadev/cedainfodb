@@ -1,4 +1,4 @@
-{% extends "base_site.html" %}
+{% extends "admin/base_site.html" %}
 
 
 {% block title %}
@@ -19,7 +19,7 @@ This django project contains details of the services hosted by CEDA and how they
 <h3>Service information</h3>
 <ul>
 
-<li><b>Production services:</b> <a href="/admin/cedainfoapp/newservice?status__exact=production">All</a> <b>|</b>
+<li><b>Production services:</b> <a href="/admin/cedainfoapp/newservice?status__exact=production">All production services</a> <b>|</b>
     <a href="/admin/cedainfoapp/newservice?status__exact=production&visibility__exact=public">Public facing</a> <b>|</b>
     <a href="/admin/cedainfoapp/newservice?status__exact=production&visibility__exact=internal">Internal</a> <b>|</b>
     <a href="/admin/cedainfoapp/newservice?deployment=k8s&status__exact=production">K8s deployments</a> <b>|</b>
