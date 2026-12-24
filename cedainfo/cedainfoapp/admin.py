@@ -194,6 +194,11 @@ class VMStatusFilter(SimpleListFilter):
         else:
             return queryset
 
+
+class LinkInline(admin.TabularInline):
+    model = Link
+    extra = 0
+
 @admin.register(NewService)
 class NewServiceAdmin(admin.ModelAdmin):
     #    def wikiLink(self):
@@ -207,6 +212,7 @@ class NewServiceAdmin(admin.ModelAdmin):
     #    wikiLink.allow_tags = True
     #    wikiLink.short_description = 'Wiki'
 
+    inlines = [LinkInline]
     def availability(self):
         tolerance = self.availability_tolerance
         return tolerance
@@ -220,7 +226,10 @@ class NewServiceAdmin(admin.ModelAdmin):
     system_manager.admin_order_field = "host__patch_responsible__username"
     
     def docs(self):
-        if self.documentation:
+
+        if self.link_set.all():
+            return format_html(mark_safe('<a href="/admin/cedainfoapp/link/?service__id__exact=%s" title="View Helpscout documentation">Links</a>' % (self.id)))
+
             return format_html(mark_safe('<a href="%s" title="View Helpscout documentation">Helpscout</a>' % (self.documentation)))
         else:
             return ''
@@ -345,3 +354,10 @@ class VMAdmin(admin.ModelAdmin):
         return super(VMAdmin, self).formfield_for_foreignkey(db_field, request, **kwargs)
 
 
+@admin.register(Link)
+class LinkAdmin(admin.ModelAdmin):
+    
+    list_display = ('url', 'type', 'description', 'service', 'updated_at')
+    list_filter = ('type',)
+    search_fields = ('url','description')
+    

@@ -543,6 +543,9 @@ class ServiceKeyword(models.Model):
 class NewService(models.Model):
     """Software-based service"""
 
+
+
+
     # host = models.ManyToManyField(Host, help_text="Host machine on which service is deployed", null=True, blank=True)
     host = models.ForeignKey(
         VM,
@@ -575,8 +578,10 @@ class NewService(models.Model):
     )
 
     description = models.TextField(blank=True, help_text="Longer description if needed")
+
+
     documentation = models.URLField(
-        blank=True, help_text="URL to documentation for service in opman"
+        blank=True, help_text='URL to documentation for service in opman' 
     )
     ##    externally_visible = models.BooleanField(default=False, help_text="Whether or not this service is visible outside the RAL firewall")
 
@@ -693,3 +698,25 @@ class NewService(models.Model):
 
     coloured_vm_name.short_description = "VM name"
     coloured_vm_name.allow_tags = True
+
+
+class Link (models.Model):
+
+    url = models.URLField(max_length=200, help_text="", default="", blank=True)
+
+    type = models.CharField(
+        max_length=50,
+        choices=(("document", "Document"), ("code", "Code"), ("other", "Other")),
+        default="other",
+    )
+
+    service = models.ForeignKey(
+        NewService,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+    )
+    description = models.CharField(max_length=200)
+
+    updated_at = models.DateTimeField(auto_now=True)
+
